@@ -1,0 +1,9 @@
+certs/
+out/
+firmware/host/build/
+firmware/build/
+firmware/sdkconfig
+firmware/sdkconfig.old
+firmware/managed_components/
+*.csv
+certs.ca/

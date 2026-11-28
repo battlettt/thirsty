@@ -1,0 +1,89 @@
+name: ci
+on:
+  push: { branches: [main] }
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  firmware-host:
+    name: firmware unit tests (host, ASan + UBSan)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y libmosquitto-dev pkg-config
+      - run: make -C firmware/host test
+      - run: make -C firmware/host fleet CC=gcc
+
+  esp32:
+    name: firmware build (ESP-IDF, esp32)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: throwaway certificates to embed
+        run: |
+          scripts/gen-certs.sh /tmp/certs fern-01
+          cp /tmp/certs/ca.crt firmware/main/certs/ca.crt
+          cp /tmp/certs/fern-01.crt firmware/main/certs/device.crt
+          cp /tmp/certs/fern-01.key firmware/main/certs/device.key
+      - uses: espressif/esp-idf-ci-action@v1
+        with:
+          esp_idf_version: v5.3.1
+          target: esp32
+          path: firmware
+      - name: image size
+        run: ls -l firmware/build/thirsty.bin
+
+  backend:
+    name: backend tests (Go, TimescaleDB)
+    runs-on: ubuntu-latest
+    services:
+      timescaledb:
+        image: timescale/timescaledb:2.17.2-pg16
+        env:
+          POSTGRES_USER: thirsty
+          POSTGRES_PASSWORD: thirsty
+          POSTGRES_DB: thirsty
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U thirsty" --health-interval 2s --health-retries 30
+    env:
+      TEST_DATABASE_URL: postgres://thirsty:thirsty@localhost:5432/thirsty
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with: { go-version-file: backend/go.mod, cache-dependency-path: backend/go.sum }
+      - run: test -z "$(gofmt -l .)" || (gofmt -l . && exit 1)
+      - run: go vet ./...
+      - run: go test -race -count=1 ./...
+
+  eval:
+    name: alert eval (60 simulated plants, 45 days)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with: { go-version-file: backend/go.mod, cache-dependency-path: backend/go.sum }
+      - run: make eval
+      - uses: actions/upload-artifact@v4
+        with: { name: eval, path: docs/eval.md }
+
+  e2e:
+    name: simulated end to end (fleet -> Mosquitto/TLS -> ingest -> TimescaleDB -> alert -> ntfy)
+    needs: [firmware-host, backend]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with: { go-version-file: backend/go.mod, cache-dependency-path: backend/go.sum }
+      - run: sudo apt-get update && sudo apt-get install -y libmosquitto-dev pkg-config
+      - run: scripts/e2e.sh
+      - if: always()
+        run: docker compose -f deploy/docker-compose.yml logs --no-color > out/compose.log 2>&1 || true
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: e2e, path: out/ }

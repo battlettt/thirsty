@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>thirsty</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3c3 4 6 7.2 6 10.5A6 6 0 0 1 6 13.5C6 10.2 9 7 12 3Z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+    <span>thirsty</span>
+  </div>
+  <p class="sub" id="summary">Loading the plants…</p>
+</header>
+
+<main>
+  <section class="plants" id="plants" aria-label="Plants"></section>
+
+  <section class="detail" id="detail" hidden>
+    <div class="detail-head">
+      <div>
+        <h2 id="d-name"></h2>
+        <p class="muted" id="d-meta"></p>
+      </div>
+      <div class="ranges" role="group" aria-label="Range">
+        <button data-h="48">2 d</button><button data-h="96" class="on">4 d</button><button data-h="336">2 wk</button>
+      </div>
+    </div>
+    <figure class="chart">
+      <svg id="chart" role="img" aria-label="Soil moisture history and forecast"></svg>
+      <figcaption class="legend">
+        <span><i class="sw moist"></i>Soil moisture</span>
+        <span><i class="sw fc"></i>Forecast</span>
+        <span><i class="sw thr"></i>Dry line</span>
+        <span><i class="sw sun"></i>Light</span>
+      </figcaption>
+    </figure>
+    <div class="facts" id="facts"></div>
+  </section>
+
+  <section class="alerts">
+    <h2>Notifications</h2>
+    <ol id="alerts" class="alert-list"></ol>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

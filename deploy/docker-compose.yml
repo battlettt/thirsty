@@ -1,0 +1,59 @@
+# The whole backend on one machine (a Raspberry Pi 4 is plenty):
+#   scripts/gen-certs.sh certs && docker compose -f deploy/docker-compose.yml up -d --build
+# Dashboard on http://localhost:8080, notifications on http://localhost:8090/thirsty-alerts
+name: thirsty
+services:
+  timescaledb:
+    image: timescale/timescaledb:2.17.2-pg16
+    environment:
+      POSTGRES_USER: thirsty
+      POSTGRES_PASSWORD: thirsty
+      POSTGRES_DB: thirsty
+    ports: ["127.0.0.1:5432:5432"]
+    volumes: [db:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "thirsty"]
+      interval: 2s
+      retries: 30
+
+  mosquitto:
+    image: eclipse-mosquitto:2.0.20
+    ports: ["8883:8883"]
+    volumes:
+      - ./mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+      - ./mosquitto/acl:/mosquitto/config/acl:ro
+      - ../certs:/mosquitto/certs:ro
+      - mqtt:/mosquitto/data
+
+  # Self-hosted push notifications: install the ntfy app and subscribe to
+  # http://<this machine>:8090/thirsty-alerts. Swap NTFY_URL for
+  # https://ntfy.sh/<long-random-topic> to use the free public server.
+  ntfy:
+    image: binwiederhier/ntfy:v2.11.0
+    command: serve
+    environment:
+      NTFY_BASE_URL: http://localhost:8090
+      NTFY_CACHE_FILE: /var/cache/ntfy/cache.db
+    ports: ["8090:80"]
+    volumes: [ntfy:/var/cache/ntfy]
+
+  thirsty:
+    build: ../backend
+    depends_on:
+      timescaledb: { condition: service_healthy }
+      mosquitto: { condition: service_started }
+    environment:
+      DATABASE_URL: postgres://thirsty:thirsty@timescaledb:5432/thirsty
+      MQTT_URL: ssl://mosquitto:8883
+      CERT_DIR: /certs
+      NTFY_URL: http://ntfy/thirsty-alerts
+      ADMIN_TOKEN: ${ADMIN_TOKEN:-}
+      TZ_DISPLAY: America/Toronto
+    ports: ["8080:8080"]
+    volumes: [../certs:/certs:ro]
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:8080/healthz"]
+      interval: 2s
+      retries: 30
+
+volumes: { db: {}, mqtt: {}, ntfy: {} }

@@ -1,0 +1,8 @@
+# The backend reads every device's readings and posts firmware offers.
+user ingest
+topic read thirsty/+/up
+topic write thirsty/+/ota
+
+# Every other certificate is a device: %u is its CN.
+pattern write thirsty/%u/up
+pattern read thirsty/%u/ota

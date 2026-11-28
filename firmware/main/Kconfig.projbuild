@@ -1,0 +1,29 @@
+menu "thirsty"
+    config THIRSTY_DEVICE_ID
+        string "Device id (must match the certificate CN)"
+        default "fern-01"
+    config THIRSTY_WIFI_SSID
+        string "Wi-Fi SSID"
+        default "plants"
+    config THIRSTY_WIFI_PASSWORD
+        string "Wi-Fi password"
+        default ""
+    config THIRSTY_BROKER_URI
+        string "MQTT broker URI"
+        default "mqtts://thirsty.local:8883"
+    config THIRSTY_INTERVAL_S
+        int "Seconds between readings"
+        default 900
+    config THIRSTY_UPLOAD_EVERY
+        int "Upload once this many readings are buffered"
+        default 4
+    config THIRSTY_SOIL_AIR_RAW
+        int "Soil probe raw reading in dry air"
+        default 3000
+    config THIRSTY_SOIL_WATER_RAW
+        int "Soil probe raw reading in water"
+        default 1250
+    config THIRSTY_DRY_PCT
+        int "Upload immediately below this moisture %"
+        default 30
+endmenu
