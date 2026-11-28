@@ -74,7 +74,7 @@ function svg(tag, attrs) {
 function drawChart(d, hist) {
   const g = $("#chart");
   g.replaceChildren();
-  const W = g.clientWidth || 800, H = 280, L = 34, R = 10, T = 10, B = 24;
+  const W = g.clientWidth || 800, H = 280, L = 42, R = 10, T = 10, B = 24;
   g.setAttribute("viewBox", `0 0 ${W} ${H}`);
   const f = d.forecast;
   const last = new Date(f.at).getTime();

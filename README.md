@@ -11,6 +11,8 @@ An ESP32 with soil-moisture, light and temperature sensors wakes every 15 minute
 | **Battery** | 2.86 mAh/day in simulation: about 560 days on the radio budget, about a year once LiPo self-discharge is counted. ([power budget](docs/power-budget.md)) |
 | **Secure by default** | Per-device certificates; a device's certificate cannot publish as another device (tested end to end). |
 
+![Dashboard after a simulated 4-day run: four plants, one needs water within a day, history chart with the forecast drawn to the dry line](docs/img/dashboard.png)
+
 No hardware needed: the firmware's logic runs on a laptop against simulated sensors and a simulated plant, and CI runs the whole system end to end.
 
 ## How it works
