@@ -83,6 +83,12 @@ jobs:
         with: { go-version-file: backend/go.mod, cache-dependency-path: backend/go.sum }
       - run: sudo apt-get update && sudo apt-get install -y libmosquitto-dev pkg-config
       - run: scripts/e2e.sh
+      - name: dashboard screenshots
+        run: |
+          npx -y playwright@1.49.1 install --with-deps chromium
+          npx -y playwright@1.49.1 screenshot --viewport-size=1280,860 --wait-for-timeout=4000 http://localhost:8080 out/dashboard.png
+          npx -y playwright@1.49.1 screenshot --viewport-size=1280,860 --color-scheme=dark --wait-for-timeout=4000 http://localhost:8080 out/dashboard-dark.png
+          npx -y playwright@1.49.1 screenshot --viewport-size=390,844 --full-page --wait-for-timeout=4000 http://localhost:8080 out/dashboard-mobile.png
       - if: always()
         run: docker compose -f deploy/docker-compose.yml logs --no-color > out/compose.log 2>&1 || true
       - if: always()

@@ -19,7 +19,7 @@ Exponential, whole cycle. Warn once per cycle when the forecast crossing is with
 
 ## Evidence
 
-[docs/eval.md](../eval.md): 60 simulated plants, 45 days, 386 cycles that went dry. The exponential warned 6 hours or more ahead in 99.6% of them, median 21.8 hours ahead, more than 36 hours early in 5.7%. 12 hours before the crossing its forecast was off by 3.9 hours on average, against 6.2 for the linear trend.
+[docs/eval.md](../eval.md): 60 simulated plants, 45 days, 510 cycles that went dry. The exponential warned 6 hours or more ahead in 99.6% of them, median 21.8 hours ahead, more than 36 hours early in 5.7%. 12 hours before the crossing its forecast was off by 3.9 hours on average, against 6.2 for the linear trend.
 
 ## Consequences
 
