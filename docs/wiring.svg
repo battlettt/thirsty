@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 470" font-family="Helvetica, Arial, sans-serif" font-size="13">
+  <style>
+    .box { fill: #fffdf8; stroke: #1f2a22; stroke-width: 1.5; }
+    .t { fill: #1f2a22; }
+    .s { fill: #6b746c; font-size: 11px; }
+    .pin { fill: #1f2a22; font-size: 12px; font-family: Menlo, monospace; }
+    .w3 { stroke: #c0392b; stroke-width: 2.5; fill: none; }
+    .wg { stroke: #1f2a22; stroke-width: 2.5; fill: none; }
+    .wsda { stroke: #2f6fa3; stroke-width: 2.5; fill: none; }
+    .wscl { stroke: #d4a017; stroke-width: 2.5; fill: none; }
+    .wa { stroke: #2f6b3f; stroke-width: 2.5; fill: none; }
+    .wp { stroke: #8e44ad; stroke-width: 2.5; fill: none; stroke-dasharray: 6 3; }
+  </style>
+  <rect width="860" height="470" fill="#f4f1ea"/>
+  <text x="20" y="30" class="t" font-size="17" font-weight="bold">thirsty: wiring</text>
+  <text x="20" y="50" class="s">All parts run at 3.3 V. The two I2C sensors share one bus. The soil probe is powered from GPIO26 so it draws nothing in deep sleep.</text>
+
+  <!-- board -->
+  <rect x="320" y="90" width="210" height="300" rx="10" class="box"/>
+  <text x="425" y="118" text-anchor="middle" class="t" font-weight="bold">FireBeetle 2 ESP32-E</text>
+  <text x="425" y="136" text-anchor="middle" class="s">DFR0654</text>
+  <text x="330" y="175" class="pin">3V3</text>
+  <text x="330" y="205" class="pin">GND</text>
+  <text x="330" y="235" class="pin">GPIO21 SDA</text>
+  <text x="330" y="265" class="pin">GPIO22 SCL</text>
+  <text x="520" y="175" class="pin" text-anchor="end">GPIO26</text>
+  <text x="520" y="205" class="pin" text-anchor="end">GPIO36 / A0</text>
+  <text x="520" y="235" class="pin" text-anchor="end">GND</text>
+  <text x="425" y="330" text-anchor="middle" class="pin">BAT (JST PH2.0)</text>
+  <text x="425" y="348" text-anchor="middle" class="s">battery sense: GPIO34 (1:2)</text>
+  <text x="425" y="366" text-anchor="middle" class="s">charges over USB-C</text>
+
+  <!-- BH1750 -->
+  <rect x="40" y="110" width="170" height="110" rx="8" class="box"/>
+  <text x="125" y="135" text-anchor="middle" class="t" font-weight="bold">BH1750 light</text>
+  <text x="125" y="152" text-anchor="middle" class="s">I2C 0x23 (ADDR low)</text>
+  <text x="50" y="175" class="pin">VIN  GND</text>
+  <text x="50" y="200" class="pin">SDA  SCL</text>
+
+  <!-- SHT31 -->
+  <rect x="40" y="260" width="170" height="110" rx="8" class="box"/>
+  <text x="125" y="285" text-anchor="middle" class="t" font-weight="bold">SHT31-D air</text>
+  <text x="125" y="302" text-anchor="middle" class="s">I2C 0x44 (ADDR low)</text>
+  <text x="50" y="325" class="pin">VIN  GND</text>
+  <text x="50" y="350" class="pin">SDA  SCL</text>
+
+  <!-- soil -->
+  <rect x="640" y="130" width="190" height="130" rx="8" class="box"/>
+  <text x="735" y="155" text-anchor="middle" class="t" font-weight="bold">SEN0193 soil probe</text>
+  <text x="735" y="172" text-anchor="middle" class="s">capacitive, 0 to 3.0 V out</text>
+  <text x="650" y="200" class="pin">VCC</text>
+  <text x="650" y="225" class="pin">AOUT</text>
+  <text x="650" y="250" class="pin">GND</text>
+  <path d="M 735 260 L 735 300 L 720 300 L 735 330 L 750 300 L 735 300" fill="#2f6b3f" opacity="0.25"/>
+  <text x="735" y="350" text-anchor="middle" class="s">push into the pot up to the line</text>
+
+  <!-- wires: board left side to sensors -->
+  <path class="w3" d="M 320 171 L 270 171 L 270 171 L 210 171"/>
+  <path class="w3" d="M 270 171 L 270 321 L 210 321"/>
+  <path class="wg" d="M 320 201 L 260 201 L 260 182 L 210 182"/>
+  <path class="wg" d="M 260 201 L 260 332 L 210 332"/>
+  <path class="wsda" d="M 320 231 L 250 231 L 250 196 L 210 196"/>
+  <path class="wsda" d="M 250 231 L 250 346 L 210 346"/>
+  <path class="wscl" d="M 320 261 L 240 261 L 240 206 L 210 206"/>
+  <path class="wscl" d="M 240 261 L 240 356 L 210 356"/>
+
+  <!-- wires: board right side to soil -->
+  <path class="wp" d="M 530 171 L 600 171 L 600 196 L 640 196"/>
+  <path class="wa" d="M 530 201 L 610 201 L 610 221 L 640 221"/>
+  <path class="wg" d="M 530 231 L 620 231 L 620 246 L 640 246"/>
+
+  <!-- legend -->
+  <g transform="translate(40 410)">
+    <line x1="0" y1="0" x2="24" y2="0" class="w3"/><text x="30" y="4" class="s">3.3 V</text>
+    <line x1="80" y1="0" x2="104" y2="0" class="wg"/><text x="110" y="4" class="s">GND</text>
+    <line x1="160" y1="0" x2="184" y2="0" class="wsda"/><text x="190" y="4" class="s">SDA</text>
+    <line x1="240" y1="0" x2="264" y2="0" class="wscl"/><text x="270" y="4" class="s">SCL</text>
+    <line x1="320" y1="0" x2="344" y2="0" class="wa"/><text x="350" y="4" class="s">analog (ADC1, works with Wi-Fi on)</text>
+    <line x1="560" y1="0" x2="584" y2="0" class="wp"/><text x="590" y="4" class="s">switched power (GPIO, ~5 mA)</text>
+  </g>
+  <text x="40" y="445" class="s">Both breakouts already carry I2C pull-ups. Keep the probe lead under 30 cm; the analog signal picks up noise on long runs.</text>
+</svg>

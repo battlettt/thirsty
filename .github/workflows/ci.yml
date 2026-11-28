@@ -25,6 +25,7 @@ jobs:
       - name: throwaway certificates to embed
         run: |
           scripts/gen-certs.sh /tmp/certs fern-01
+          mkdir -p firmware/main/certs
           cp /tmp/certs/ca.crt firmware/main/certs/ca.crt
           cp /tmp/certs/fern-01.crt firmware/main/certs/device.crt
           cp /tmp/certs/fern-01.key firmware/main/certs/device.key

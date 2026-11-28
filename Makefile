@@ -37,6 +37,7 @@ e2e:
 # ESP32 build in Espressif's container (no local toolchain needed).
 firmware:
 	scripts/gen-certs.sh certs fern-01
+	mkdir -p firmware/main/certs
 	cp certs/ca.crt firmware/main/certs/ca.crt
 	cp certs/fern-01.crt firmware/main/certs/device.crt
 	cp certs/fern-01.key firmware/main/certs/device.key
